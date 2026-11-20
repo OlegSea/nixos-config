@@ -10,6 +10,7 @@ in
 {
   environment.systemPackages = with pkgs; [
     vivaldi
+    firefox
     nemo
     nemo-fileroller
     nemo-preview
@@ -24,19 +25,17 @@ in
 
     mpv
     lame
-    (pkgs.anki.withAddons [
-      pkgs.ankiAddons.anki-connect
-    ])
+#    (pkgs.anki.withAddons [
+#      pkgs.ankiAddons.anki-connect
+#    ])
+    # TODO: fix this fucking bullshit
     libqalculate
     qalculate-qt
 
-    st.photocraft
-    st.filmcraft
-    st.wordcraft
-    st.wordcraft-cli
-    st.gridcraft
-    st.gridcraft-cli
-    st.pdfcraft
+    photocraft
+    pdfcraft
+    wordcraft
+    gridcraft
   ];
 
   fonts.packages = with pkgs; [
@@ -62,11 +61,11 @@ in
     xdg.mimeApps = {
       enable = true;
       defaultApplications = {
-        "text/html" = "vivaldi-stable.desktop";
-        "x-scheme-handler/http" = "vivaldi-stable.desktop";
-        "x-scheme-handler/https" = "vivaldi-stable.desktop";
-        "x-scheme-handler/about" = "vivaldi-stable.desktop";
-        "x-scheme-handler/unknown" = "vivaldi-stable.desktop";
+        "text/html" = "firefox.desktop";
+        "x-scheme-handler/http" = "firefox.desktop";
+        "x-scheme-handler/https" = "firefox.desktop";
+        "x-scheme-handler/about" = "firefox.desktop";
+        "x-scheme-handler/unknown" = "firefox.desktop";
 
         "inode/directory" = "nemo.desktop";
 
@@ -110,18 +109,18 @@ in
         "image/webp" = "org.nomacs.ImageLounge.desktop";
         "image/x-icns" = "org.nomacs.ImageLounge.desktop";
 
-        "application/msword" = "onlyoffice-desktopeditors.desktop";
+        "application/msword" = "ai.storyteller.wordcraft.desktop";
         "application/vnd.openxmlformats-officedocument.wordprocessingml.document" =
-          "onlyoffice-desktopeditors.desktop";
-        "application/vnd.oasis.opendocument.text" = "onlyoffice-desktopeditors.desktop";
+          "ai.storyteller.wordcraft.desktop";
+        "application/vnd.oasis.opendocument.text" = "ai.storyteller.wordcraft.desktop";
         "application/vnd.ms-powerpoint" = "onlyoffice-desktopeditors.desktop";
         "application/vnd.openxmlformats-officedocument.presentationml.presentation" =
           "onlyoffice-desktopeditors.desktop";
         "application/vnd.oasis.opendocument.presentation" = "onlyoffice-desktopeditors.desktop";
-        "application/vnd.ms-excel" = "onlyoffice-desktopeditors.desktop";
+        "application/vnd.ms-excel" = "ai.storyteller.gridcraft.desktop";
         "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" =
-          "onlyoffice-desktopeditors.desktop";
-        "application/vnd.oasis.opendocument.spreadsheet" = "onlyoffice-desktopeditors.desktop";
+          "ai.storyteller.gridcraft.desktop";
+        "application/vnd.oasis.opendocument.spreadsheet" = "ai.storyteller.gridcraft.desktop";
         "application/pdf" = "org.pwmt.zathura.desktop";
       };
     };

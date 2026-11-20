@@ -17,6 +17,8 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # Keep the working Zen kernel independent of regular flake updates.
+    nixpkgs-kernel.url = "github:NixOS/nixpkgs/f4a03c008967841f2a0b3cb7c436fc6fc31671f6";
     nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-25.11";
 
     home-manager = {
@@ -59,7 +61,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    storytold.url = "github:sjdevries/storytold-craft-nix";
+    storytold.url = "github:storytold/craft-launcher";
 
     nixcord.url = "github:FlameFlag/nixcord";
 

@@ -17,7 +17,7 @@
     xray = {
       owner = "root";
       group = "root";
-      source = "${pkgs.xray}/bin/xray";
+      source = "${pkgs.xray}/bin/.xray-wrapped";
       capabilities = "cap_net_admin=ep";
     };
 

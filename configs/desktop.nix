@@ -8,6 +8,7 @@
 
     ../modules/desktop/misc-fix.nix
     ../modules/desktop/appimage.nix
+    ../modules/desktop/accessibility.nix
 
     ../modules/devices/tablet.nix
     ../modules/devices/logitech.nix

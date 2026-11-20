@@ -3,6 +3,7 @@
   options,
   flakeDir,
   lib,
+  nixpkgs-kernel,
   ...
 }:
 {
@@ -24,7 +25,16 @@
 
     supportedFilesystems = [ "nfs" ];
 
-    kernelPackages = lib.mkDefault pkgs.linuxPackages_zen;
+    # Pin only the kernel; build companion modules against it from current nixpkgs.
+    kernelPackages = lib.mkDefault (
+      let
+        kernelPkgs = import nixpkgs-kernel {
+          inherit (pkgs) config;
+          system = pkgs.stdenv.hostPlatform.system;
+        };
+      in
+      pkgs.linuxPackagesFor kernelPkgs.linux_zen
+    );
     kernelParams = [
       "hugepages=2048"
       "elevator=mq-deadline"

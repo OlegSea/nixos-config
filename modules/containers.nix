@@ -18,7 +18,7 @@
   users.groups.docker.members = [ "olegsea" ];
 
   virtualisation.containers.registries.settings = {
-      registries.search = {
+      registries.unqualified-search-registries = {
         registries = [ "docker.io" "quay.io" ];
       };
     };

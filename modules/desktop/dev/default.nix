@@ -17,7 +17,7 @@
     lua-language-server
 
     # other utils
-    termius
+#    termius
     difftastic
     jj
     jq

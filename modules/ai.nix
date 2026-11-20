@@ -12,6 +12,8 @@
     # (pkgs.callPackage ../packages/llamacpp.nix { })
     opencode
     llama-cpp.packages.${pkgs.stdenv.hostPlatform.system}.cuda
+    (pkgs.callPackage ../packages/niri-computer-use.nix { })
+    grim # screenshots for niri-computer-use
   ];
   networking.firewall.allowedTCPPorts = [
     1234

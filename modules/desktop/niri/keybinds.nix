@@ -446,6 +446,17 @@
           action.toggle-keyboard-shortcuts-inhibit = { };
         };
 
+        # Stop the AI agent (niri-computer-use) and take the lease back
+        "Mod+Ctrl+Escape" = {
+          allow-inhibiting = false;
+          allow-when-locked = true;
+          hotkey-overlay.title = "Stop the AI agent";
+          action.spawn = [
+            "niri-computer-use"
+            "stop"
+          ];
+        };
+
         "Mod+Shift+E" = {
           action.quit = { };
         };

@@ -9,11 +9,11 @@
     locations."/" = {
       proxyPass = "http://127.0.0.1:5174";
       proxyWebsockets = true;
+      # Do NOT add proxy_set_header Host/X-Real-IP/X-Forwarded-* here: the
+      # vhost's recommendedProxySettings include already sends them, and a
+      # second copy makes nginx send two Host headers, which uvicorn rejects
+      # with 400 "Invalid HTTP request received.".
       extraConfig = ''
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
         proxy_read_timeout 3600s;
         proxy_send_timeout 3600s;
         client_max_body_size 256m;

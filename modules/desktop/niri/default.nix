@@ -25,6 +25,7 @@
       pkgs.xdg-desktop-portal-gtk
       pkgs.xdg-desktop-portal-gnome
     ];
+    config.niri."org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
   };
 
   environment.sessionVariables = {
@@ -45,7 +46,6 @@
     cliphist
     hyprshot
     swaybg
-    nautilus
   ];
 
   hm = {

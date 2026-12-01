@@ -5,8 +5,8 @@
     ../../configs/desktop.nix
     ../../modules/ai.nix
     ../../modules/desktop/audio.nix
+    ../../modules/desktop/flstudio.nix
     ../../modules/desktop/games/osu.nix
-    ../../modules/desktop/games/duckgame.nix
 #    ../../modules/desktop/games/sdvx.nix
   ];
 

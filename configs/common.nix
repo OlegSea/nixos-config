@@ -177,5 +177,6 @@
     psmisc
     usbutils
     lshw
+    ncdu
   ];
 }

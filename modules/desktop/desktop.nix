@@ -25,10 +25,9 @@ in
 
     mpv
     lame
-#    (pkgs.anki.withAddons [
-#      pkgs.ankiAddons.anki-connect
-#    ])
-    # TODO: fix this fucking bullshit
+   (pkgs.anki.withAddons [
+     pkgs.ankiAddons.anki-connect
+   ])
     libqalculate
     qalculate-qt
 

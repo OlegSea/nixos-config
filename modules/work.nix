@@ -29,6 +29,8 @@
     10.252.197.122 ngh-host02.work.test
     10.252.197.125 ngh-he01.work.test
     10.252.197.110 ngh-nfs01.work.test
+    172.16.33.75 kur-he-01.kur.local
+    172.16.33.171 kur-he-02.kur.local
   '';
 
   security.pki.certificates =

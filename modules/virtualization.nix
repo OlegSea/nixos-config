@@ -40,7 +40,5 @@
     libguestfs
     virt-viewer
     dnsmasq
-    winapps.packages."${system}".winapps
-    winapps.packages."${system}".winapps-launcher
   ];
 }

@@ -8,6 +8,6 @@
     ../../modules/server/matrix.nix
 #    ../../modules/server/lesspass.nix
     ../../modules/server/minecraft/smp.nix
-    ../../modules/server/agents-anywhere.nix
+    ../../modules/server/livesync.nix
   ];
 }

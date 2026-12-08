@@ -13,7 +13,6 @@
     dockerCompat = true;
   };
 
-  hardware.nvidia-container-toolkit.enable = true;
 
   users.groups.docker.members = [ "olegsea" ];
 

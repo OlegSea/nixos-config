@@ -869,7 +869,8 @@
         "nixpkgs-stable": "nixpkgs-stable_2",
         "noctalia": "noctalia",
         "spicetify-nix": "spicetify-nix",
-        "stylix": "stylix"
+        "stylix": "stylix",
+        "zapret-discord-youtube": "zapret-discord-youtube"
       }
     },
     "spicetify-nix": {
@@ -1100,6 +1101,43 @@
       "original": {
         "owner": "Supreeeme",
         "repo": "xwayland-satellite",
+        "type": "github"
+      }
+    },
+    "zapret-discord-youtube": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "zapret-flowseal": "zapret-flowseal"
+      },
+      "locked": {
+        "lastModified": 1796467136,
+        "narHash": "sha256-zbNlfkp6A+0yUnhQeGD5mOzPiCqEathiar5gfy8FKE8=",
+        "owner": "kartavkun",
+        "repo": "zapret-discord-youtube",
+        "rev": "b388ef00f2a74f7d25bc8b35b33f611727038472",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kartavkun",
+        "repo": "zapret-discord-youtube",
+        "type": "github"
+      }
+    },
+    "zapret-flowseal": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795846956,
+        "narHash": "sha256-sTBg7Z8T/byECStN6/ig5dmdG3Ou5AJ9eQwNsU4tnag=",
+        "owner": "Flowseal",
+        "repo": "zapret-discord-youtube",
+        "rev": "d65f224cba6017aac321737dfc7d9e5b77663890",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Flowseal",
+        "repo": "zapret-discord-youtube",
         "type": "github"
       }
     }

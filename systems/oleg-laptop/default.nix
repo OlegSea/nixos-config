@@ -33,6 +33,7 @@
       nvidiaBusId = "PCI:1:0:0";
     };
   };
+  hardware.nvidia-container-toolkit.enable = true;
 
   # a hack to fix random stutters on niri
   boot.kernelParams = [

@@ -777,8 +777,6 @@
         "url": "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst"
       }
     },
-<<<<<<< HEAD
-=======
     "nixpkgs_8": {
       "locked": {
         "lastModified": 1795234589,
@@ -808,7 +806,6 @@
         "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
       }
     },
->>>>>>> 77fe068f017f4f63d6cbe0a18af6f1c4071127f8
     "noctalia": {
       "inputs": {
         "nixpkgs": [

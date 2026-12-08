@@ -6,8 +6,13 @@
     ../modules/work.nix
     ../modules/rclone.nix
 
+    ../modules/desktop/misc-fix.nix
+    ../modules/desktop/appimage.nix
+    ../modules/desktop/accessibility.nix
+
     ../modules/devices/tablet.nix
     ../modules/devices/logitech.nix
+    ../modules/devices/usb.nix
 
     ../modules/desktop/desktop.nix
     ../modules/desktop/kitty.nix
@@ -52,6 +57,8 @@
     jack.enable = true;
   };
 
+  boot.kernelParams = [ "preempt=full" ];
+
   environment.etc."asound.conf".text = ''
     pcm.!default {
       type pulse
@@ -63,7 +70,7 @@
 
   programs.noisetorch = {
     enable = true;
-    package = nixpkgs-stable.legacyPackages.x86_64-linux.noisetorch;
+    package = pkgs.noisetorch;
   };
 
   # Graphics

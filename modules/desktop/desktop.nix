@@ -1,7 +1,16 @@
-{ pkgs, nixpkgs-stable, ... }:
+{
+  pkgs,
+  nixpkgs-stable,
+  storytold,
+  ...
+}:
+let
+  st = storytold.packages.${pkgs.system};
+in
 {
   environment.systemPackages = with pkgs; [
     vivaldi
+    firefox
     nemo
     nemo-fileroller
     nemo-preview
@@ -9,18 +18,23 @@
     vlc
     nomacs
     yt-dlp
-    nixpkgs-stable.legacyPackages.x86_64-linux.qbittorrent
+    qbittorrent
     ffmpeg
     font-manager
     foliate
 
     mpv
     lame
-    (pkgs.anki.withAddons [
-      pkgs.ankiAddons.anki-connect
-    ])
+   (pkgs.anki.withAddons [
+     pkgs.ankiAddons.anki-connect
+   ])
     libqalculate
     qalculate-qt
+
+    photocraft
+    pdfcraft
+    wordcraft
+    gridcraft
   ];
 
   fonts.packages = with pkgs; [
@@ -94,18 +108,18 @@
         "image/webp" = "org.nomacs.ImageLounge.desktop";
         "image/x-icns" = "org.nomacs.ImageLounge.desktop";
 
-        "application/msword" = "onlyoffice-desktopeditors.desktop";
+        "application/msword" = "ai.storyteller.wordcraft.desktop";
         "application/vnd.openxmlformats-officedocument.wordprocessingml.document" =
-          "onlyoffice-desktopeditors.desktop";
-        "application/vnd.oasis.opendocument.text" = "onlyoffice-desktopeditors.desktop";
+          "ai.storyteller.wordcraft.desktop";
+        "application/vnd.oasis.opendocument.text" = "ai.storyteller.wordcraft.desktop";
         "application/vnd.ms-powerpoint" = "onlyoffice-desktopeditors.desktop";
         "application/vnd.openxmlformats-officedocument.presentationml.presentation" =
           "onlyoffice-desktopeditors.desktop";
         "application/vnd.oasis.opendocument.presentation" = "onlyoffice-desktopeditors.desktop";
-        "application/vnd.ms-excel" = "onlyoffice-desktopeditors.desktop";
+        "application/vnd.ms-excel" = "ai.storyteller.gridcraft.desktop";
         "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" =
-          "onlyoffice-desktopeditors.desktop";
-        "application/vnd.oasis.opendocument.spreadsheet" = "onlyoffice-desktopeditors.desktop";
+          "ai.storyteller.gridcraft.desktop";
+        "application/vnd.oasis.opendocument.spreadsheet" = "ai.storyteller.gridcraft.desktop";
         "application/pdf" = "org.pwmt.zathura.desktop";
       };
     };

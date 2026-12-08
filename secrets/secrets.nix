@@ -14,6 +14,8 @@ let
     "vpn3"
     "couchdb-admin"
     "livesync-pass"
+    "ai-endpoint"
+    "ai-token"
   ];
 
 in

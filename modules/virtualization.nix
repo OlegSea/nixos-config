@@ -6,12 +6,12 @@
 
 {
   virtualisation.spiceUSBRedirection.enable = true;
-  # users.groups.libvirtd.members = [ "olegsea" ];
-  # virtualisation.libvirtd = {
-  #   enable = true;
-  #   onBoot = "start";
-  # };
-  # FIX ME: wait for libvirtd to stop being a bitch
+  users.groups.libvirtd.members = [ "olegsea" ];
+  virtualisation.libvirtd = {
+    enable = true;
+    onBoot = "start";
+    qemu.vhostUserPackages = with pkgs; [ virtiofsd ];
+  };
 
   networking = {
     firewall = {
@@ -39,7 +39,6 @@
     virtiofsd
     libguestfs
     virt-viewer
-    winapps.packages."${system}".winapps
-    winapps.packages."${system}".winapps-launcher
+    dnsmasq
   ];
 }

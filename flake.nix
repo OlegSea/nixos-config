@@ -17,6 +17,7 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs-kernel.url = "github:NixOS/nixpkgs/f4a03c008967841f2a0b3cb7c436fc6fc31671f6";
     nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-25.11";
 
     home-manager = {
@@ -44,11 +45,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    winapps = {
-      url = "github:winapps-org/winapps";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     mcsr-nixos = {
       url = "https://git.uku3lig.net/uku/mcsr-nixos/archive/main.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -62,9 +58,12 @@
 
     copyparty.url = "github:9001/copyparty";
 
+    llama-cpp.url = "github:PrismML-Eng/llama.cpp";
+
     nix-minecraft.url = "github:Infinidoge/nix-minecraft";
 
     nix-gaming.url = "github:fufexan/nix-gaming";
 
+    musnix.url = "github:musnix/musnix";
   };
 }

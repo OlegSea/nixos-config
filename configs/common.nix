@@ -2,6 +2,8 @@
   pkgs,
   options,
   flakeDir,
+  lib,
+  nixpkgs-kernel,
   ...
 }:
 {
@@ -23,7 +25,16 @@
 
     supportedFilesystems = [ "nfs" ];
 
-    kernelPackages = pkgs.linuxPackages_zen;
+    # Pin only the kernel; build companion modules against it from current nixpkgs.
+    kernelPackages = lib.mkDefault (
+      let
+        kernelPkgs = import nixpkgs-kernel {
+          inherit (pkgs) config;
+          system = pkgs.stdenv.hostPlatform.system;
+        };
+      in
+      pkgs.linuxPackagesFor kernelPkgs.linux_zen
+    );
     kernelParams = [
       "hugepages=2048"
       "elevator=mq-deadline"
@@ -37,6 +48,12 @@
     }
   ];
 
+  zramSwap = {
+    enable = true;
+    algorithm = "zstd";
+    memoryPercent = 20;
+  };
+
   # Hacks
   boot.kernel.sysctl = {
     "fs.inotify.max_user_watches" = 1048576;
@@ -49,6 +66,8 @@
     extraGroups = [
       "networkmanager"
       "wheel"
+      "render"
+      "video"
     ];
   };
 
@@ -63,6 +82,7 @@
       "https://cache.nixos.org"
       "https://niri.cachix.org"
       "https://nix-gaming.cachix.org"
+      "https://cache.nixos-cuda.org"
     ];
     trusted-substituters = [ "https://hyprland.cachix.org" ];
     trusted-public-keys = [
@@ -70,6 +90,7 @@
       "niri.cachix.org-1:Wv0OmO7PsuocRKzfDoJ3mulSl7Z6oezYhGhR+3W2964= "
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       "nix-gaming.cachix.org-1:nbjlureqMbRAxR1gJ/f3hxemL9svXaZF/Ees8vCUUs4="
+      "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
     ];
   };
   nixpkgs.config.allowUnfree = true;
@@ -156,5 +177,6 @@
     psmisc
     usbutils
     lshw
+    ncdu
   ];
 }

@@ -1,9 +1,5 @@
-{ pkgs,  ... }:
+{ pkgs, ... }:
 {
-  # zapret
-  imports = [
- ];
-
   # VPN
   networking.firewall.trustedInterfaces = [ "tun" ];
 
@@ -21,7 +17,7 @@
     xray = {
       owner = "root";
       group = "root";
-      source = "${pkgs.xray}/bin/xray";
+      source = "${pkgs.xray}/bin/.xray-wrapped";
       capabilities = "cap_net_admin=ep";
     };
 
